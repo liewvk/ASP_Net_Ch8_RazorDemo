@@ -1,0 +1,15 @@
+﻿@page
+@{
+    ViewData["Title"] = "Price Calculator";
+    string product = "Notebook";
+    decimal price = 8.50m;
+    int quantity = 4;
+    decimal total = price * quantity;
+}
+<h1>@ViewData["Title"]</h1>
+<p>Product: @product</p>
+<p>Unit price: RM @price.ToString("F2")</p>
+<p>Quantity: @quantity</p>
+<p>Total: RM @total.ToString("F2")</p>
+<p>Double quantity: @(quantity * 2)</p>
+

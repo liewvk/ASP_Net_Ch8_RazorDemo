@@ -1,0 +1,27 @@
+﻿@page
+@{
+    ViewData["Title"] = "Stock Status";
+    string product = "Wireless Mouse";
+    int stock = 3;
+}
+<h1>Stock Status</h1>
+<p>Product: @product</p>
+@if (stock == 0)
+{
+    <div class="alert alert-danger">
+        Out of stock
+    </div>
+}
+else if (stock < 5)
+{
+    <div class="alert alert-warning">
+        Only @stock units remaining
+    </div>
+}
+else
+{
+    <div class="alert alert-success">
+        In stock: @stock units
+    </div>
+}
+

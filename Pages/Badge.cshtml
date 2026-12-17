@@ -1,0 +1,16 @@
+﻿@page
+@{
+    ViewData["Title"] = "Status Badge";
+    bool active = true;
+    string badgeClass = active
+        ? "bg-success" : "bg-secondary";
+    string status = active ? "Active" : "Inactive";
+    string note = "Use <b> for bold text.";
+}
+<h1>Account Status</h1>
+<span class="badge @badgeClass">@status</span>
+<p class="mt-3">@note</p>
+<p>Contact: support@example.com</p>
+<p>Razor uses the @@ symbol.</p>
+@* This comment is not sent to the browser. *@
+

@@ -1,0 +1,70 @@
+﻿@page
+@model RazorDemo.Pages.CatalogueModel
+@{
+    ViewData["Title"] = "Product Catalogue";
+}
+<h1>Product Catalogue</h1>
+<p>Choose a category to browse our products.</p>
+<div class="mb-3">
+    <a asp-page="/Catalogue"
+       asp-route-category="All"
+       class="btn btn-outline-primary">All</a>
+    <a asp-page="/Catalogue"
+       asp-route-category="Stationery"
+       class="btn btn-outline-primary">
+        Stationery
+    </a>
+    <a asp-page="/Catalogue"
+       asp-route-category="Electronics"
+       class="btn btn-outline-primary">
+        Electronics
+    </a>
+</div>
+<p>
+    Showing @Model.Products.Count product(s)
+    in @Model.SelectedCategory.
+</p>
+@if (Model.Products.Count == 0)
+{
+    <p>No products found.</p>
+}
+else
+{
+    <div class="row g-3">
+        @foreach (var item in Model.Products)
+        {
+            <div class="col-12 col-md-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="h5 card-title">
+                            @item.Name
+                        </h2>
+                        <p>@item.Category</p>
+                        <p class="fw-bold">
+                            $ @item.Price.ToString("F2")
+                        </p>
+                        @if (item.Stock == 0)
+                        {
+                            <span class="badge bg-danger">
+                                Out of stock
+                            </span>
+                        }
+                        else if (item.Stock < 5)
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Only @item.Stock left
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">
+                                In stock
+                            </span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+

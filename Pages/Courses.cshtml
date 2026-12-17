@@ -1,0 +1,31 @@
+﻿@page
+@{
+    ViewData["Title"] = "Courses";
+    string[] courses =
+    {
+        "C# Programming",
+        "Web Development",
+        "Database Programming"
+    };
+}
+<h1>Available Courses</h1>
+<ul class="list-group mb-4">
+    @foreach (var course in courses)
+    {
+        <li class="list-group-item">@course</li>
+    }
+</ul>
+<table class="table table-striped">
+    <thead>
+        <tr><th>No.</th><th>Course</th></tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i < courses.Length; i++)
+        {
+            <tr>
+                <td>@(i + 1)</td>
+                <td>@courses[i]</td>
+            </tr>
+        }
+    </tbody>
+</table>
